@@ -1,0 +1,5 @@
+br\com\cadastroclientes\entity\Cliente.class
+br\com\cadastroclientes\service\ClienteService.class
+br\com\cadastroclientes\controller\ClienteBean.class
+br\com\cadastroclientes\repository\ClienteRepository.class
+br\com\cadastroclientes\util\JPAUtil.class

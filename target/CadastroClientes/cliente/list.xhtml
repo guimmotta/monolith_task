@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .page {
+            max-width: 1040px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="page">
+        <div class="header">
+            <h1>Cadastro de Clientes</h1>
+            <p>Cadastre, liste e remova clientes usando JSF, Controller, Service, Repository, JPA e PostgreSQL.</p>
+        </div>
+
+        <h:form id="formCliente">
+            <p:messages id="messages" showDetail="true" closable="true" />
+
+            <div class="card">
+                <h2>Novo Cliente</h2>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <p:outputLabel for="nome" value="Nome" />
+                        <p:inputText id="nome"
+                                     value="#{clienteBean.cliente.nome}"
+                                     placeholder="Digite o nome"
+                                     style="width: 100%;" />
+                    </div>
+
+                    <div class="field">
+                        <p:outputLabel for="email" value="E-mail" />
+                        <p:inputText id="email"
+                                     value="#{clienteBean.cliente.email}"
+                                     placeholder="cliente@email.com"
+                                     style="width: 100%;" />
+                    </div>
+
+                    <div class="field">
+                        <p:outputLabel for="telefone" value="Telefone" />
+                        <p:inputText id="telefone"
+                                     value="#{clienteBean.cliente.telefone}"
+                                     placeholder="(00) 00000-0000"
+                                     style="width: 100%;" />
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <p:commandButton value="Cadastrar"
+                                     action="#{clienteBean.salvar}"
+                                     update="@form"
+                                     icon="pi pi-check" />
+
+                    <p:commandButton value="Limpar"
+                                     action="#{clienteBean.limpar}"
+                                     update="@form"
+                                     process="@this"
+                                     styleClass="ui-button-secondary"
+                                     icon="pi pi-refresh" />
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Clientes cadastrados</h2>
+
+                <p:dataTable value="#{clienteBean.clientes}"
+                             var="cliente"
+                             emptyMessage="Nenhum cliente cadastrado."
+                             paginator="true"
+                             rows="8">
+
+                    <p:column headerText="ID" style="width: 80px;">
+                        <h:outputText value="#{cliente.id}" />
+                    </p:column>
+
+                    <p:column headerText="Nome">
+                        <h:outputText value="#{cliente.nome}" />
+                    </p:column>
+
+                    <p:column headerText="E-mail">
+                        <h:outputText value="#{cliente.email}" />
+                    </p:column>
+
+                    <p:column headerText="Telefone">
+                        <h:outputText value="#{cliente.telefone}" />
+                    </p:column>
+
+                    <p:column headerText="Ações" style="width: 130px; text-align: center;">
+                        <p:commandButton icon="pi pi-trash"
+                                         title="Remover"
+                                         action="#{clienteBean.remover(cliente.id)}"
+                                         update="@form"
+                                         styleClass="ui-button-danger" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>
